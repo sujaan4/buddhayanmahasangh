@@ -480,6 +480,7 @@ body { font-size: 16px; }
   .hero-shade { background: linear-gradient(90deg, rgb(38 27 27 / 79%) 0%, rgb(49 34 31 / 57%) 73%, rgb(39 30 25 / 24%) 100%), linear-gradient(0deg, rgb(31 25 22 / 35%), transparent 55%); }
   .hero h1 { margin-top: 19px; font-size: clamp(57px, 16vw, 78px); }
   .hero-description { max-width: 340px; font-size: 12px; }
+  .hero-eyebrow > span:last-child { white-space: normal; }
   .hero-caption { right: 18px; bottom: 17px; font-size: 8px; }
   .intro-inner { min-height: 154px; grid-template-columns: 1fr auto; gap: 4px 10px; align-content: center; }
   .intro-inner > .section-kicker { grid-column: 1 / -1; }
@@ -544,6 +545,7 @@ body { font-size: 16px; }
   .media-heading h2 { font-size: 33px; }
   .video-feature { aspect-ratio: 1.65; }
   .gallery-grid { height: min(68vw, 310px); }
+  .gallery-grid.gallery-two { height: auto; }
   .closing-note { min-height: 210px; }
   .footer-main { grid-template-columns: 1fr; padding-block: 17px; }
   .footer-message { display: none; }
