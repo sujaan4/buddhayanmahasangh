@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#752b32">
+  <meta name="description" content="Buddhist learning pathways for children, young people, adults, and older learners, grounded in wisdom and compassion.">
+  <title>Courses | Buddhayan Mahasangh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="courses">
+  <a class="skip-link" href="#main" data-i18n="skipContent">Skip to content</a>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="languages" role="group" aria-label="Select language" data-i18n-aria="selectLanguage">
+        <button class="language-button" type="button" lang="en" data-language="en" aria-pressed="true" aria-label="English">EN</button>
+        <span aria-hidden="true">/</span>
+        <button class="language-button" type="button" lang="hi" data-language="hi" aria-pressed="false" aria-label="Hindi">हिन्दी</button>
+        <span aria-hidden="true">/</span>
+        <button class="language-button" type="button" lang="mr" data-language="mr" aria-pressed="false" aria-label="Marathi">मराठी</button>
+      </div>
+      <div class="utility-right">
+        <span class="utility-note" data-i18n="utilityNote">A place for learning, reflection &amp; community</span>
+        
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="brand-row page-width">
+      <a class="brand" href="index.html#home" aria-label="Buddhayan Mahasangh home">
+        <img class="brand-logo" src="logo%20mahakassap_mahavihar.png" alt="">
+        <span class="brand-copy"><span class="brand-name">Buddhayan Mahasangh</span><span class="brand-place">Mahakassap Mahavihar</span></span>
+      </a>
+      <a class="live-button" href="contact.html"><span class="live-dot" aria-hidden="true"></span><span data-i18n="contact">Contact</span><span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+      <div class="nav-inner page-width">
+        <a href="index.html#home" data-i18n="navHome">Home</a>
+        <a href="news.html" data-i18n="navNews">News</a>
+        <a href="about-vihar.html" data-i18n="navAbout">About Vihar</a>
+        <a href="history.html" data-i18n="navHistory">Our History</a>
+        <a href="teachings.html" data-i18n="navTeachings">Teachings</a>
+        <a href="courses.html" aria-current="page" data-i18n="navCourses">Courses</a>
+        <a href="programs.html" data-i18n="navPrograms">Programs</a>
+        <a href="pictures.html" data-i18n="navPictures">In Pictures</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="courses-main">
+    <section class="courses-hero" aria-labelledby="courses-title">
+      <div class="page-width courses-hero-inner">
+        <div class="courses-hero-copy">
+          <a class="course-breadcrumb" href="index.html#home"><span aria-hidden="true">←</span> <span data-i18n="courseHome">Back to the main page</span></a>
+          <p class="eyebrow section-kicker" data-i18n="coursesKicker">Dhamma learning for every generation</p>
+          <h1 id="courses-title" data-i18n="coursesTitle">Learning at every age. Wisdom at every stage.</h1>
+          <p data-i18n="coursesIntro">From first steps to deeper Buddhist study, learning pathways for children, young people, and adults are rooted in wisdom, compassion, loving kindness, ethical conduct, non violence, and equality.</p>
+        </div>
+        <figure class="courses-hero-photo"><img src="Mahakassap%20Mahavihar%20Image.jpg" alt="Mahakassap Mahavihar, where Buddhayan Mahasangh's learning takes place" data-i18n-alt="coursesPhotoAlt"><figcaption data-i18n="coursesPhotoCaption">Mahakassap Mahavihar · Ravet, Pune</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="courses-section page-width" aria-labelledby="pathways-heading">
+      <div class="courses-section-heading">
+        <div><p class="eyebrow section-kicker" data-i18n="pathwaysKicker">A path for each learner</p><h2 id="pathways-heading" data-i18n="pathwaysHeading">Learning pathways</h2></div>
+        <p class="course-count"><output id="course-count" aria-live="polite">12</output> <span data-i18n="courseCountSuffix">courses</span></p>
+      </div>
+
+      <form class="course-filters" aria-label="Filter courses" data-i18n-aria="courseFiltersLabel">
+        <label><span data-i18n="ageFilterLabel">Age group</span><select name="age"><option value="all" data-i18n="allAgeGroups">All age groups</option><option value="children" data-i18n="childrenAge">Children</option><option value="teens" data-i18n="teenAge">Young people</option><option value="adults" data-i18n="adultAge">Adults</option><option value="older" data-i18n="olderAge">Older learners</option></select></label>
+        <label><span data-i18n="levelFilterLabel">Study level</span><select name="level"><option value="all" data-i18n="allLevels">All levels</option><option value="basic" data-i18n="basicLevel">Basic</option><option value="intermediate" data-i18n="intermediateLevel">Intermediate</option><option value="advanced" data-i18n="advancedLevel">Advanced</option></select></label>
+      </form>
+
+      <div class="course-pathways">
+        <article class="course-pathway" data-age="children">
+          <header class="pathway-heading"><span class="pathway-number">01</span><div><h3 data-i18n="childrenPath">Children</h3><p data-i18n="childrenPathDescription">An introduction to the Buddha and Dhamma through stories, conversation, and simple activities.</p></div></header>
+          <div class="pathway-levels">
+            <article class="course-level" data-level="basic"><span class="course-level-name" data-i18n="courseBasic">Basic</span><h4 data-i18n="childrenBasicTitle">Stories of the Buddha</h4><p data-i18n="childrenBasicDescription">Meet the Buddha, Dhamma, and Sangha; explore kindness and sharing through simple activities.</p></article>
+            <article class="course-level" data-level="intermediate"><span class="course-level-name" data-i18n="courseIntermediate">Intermediate</span><h4 data-i18n="childrenIntermediateTitle">Mindfulness &amp; loving kindness</h4><p data-i18n="childrenIntermediateDescription">Try breathing practices, naming feelings, and bringing kindness into friendships.</p></article>
+            <article class="course-level" data-level="advanced"><span class="course-level-name" data-i18n="courseAdvanced">Advanced</span><h4 data-i18n="childrenAdvancedTitle">Living our values</h4><p data-i18n="childrenAdvancedDescription">Explore fairness, non violence, and responsibility through stories and group activities.</p></article>
+          </div>
+        </article>
+
+        <article class="course-pathway" data-age="teens">
+          <header class="pathway-heading"><span class="pathway-number">02</span><div><h3 data-i18n="teensPath">Young people</h3><p data-i18n="teensPathDescription">Mindfulness, ethical reflection, and Buddhist learning connected to everyday life.</p></div></header>
+          <div class="pathway-levels">
+            <article class="course-level" data-level="basic"><span class="course-level-name" data-i18n="courseBasic">Basic</span><h4 data-i18n="teensBasicTitle">Foundations of Dhamma</h4><p data-i18n="teensBasicDescription">An introduction to the Buddha's teachings and the values of wisdom, compassion, and ethical conduct.</p></article>
+            <article class="course-level" data-level="intermediate"><span class="course-level-name" data-i18n="courseIntermediate">Intermediate</span><h4 data-i18n="teensIntermediateTitle">Meditation &amp; attention</h4><p data-i18n="teensIntermediateDescription">Explore mindfulness, introductory Samatha and Vipassana, and ways to use them in study and daily life.</p></article>
+            <article class="course-level" data-level="advanced"><span class="course-level-name" data-i18n="courseAdvanced">Advanced</span><h4 data-i18n="teensAdvancedTitle">Equality &amp; social responsibility</h4><p data-i18n="teensAdvancedDescription">Reflect on Buddhist ethics, human dignity, and compassionate participation in society.</p></article>
+          </div>
+        </article>
+
+        <article class="course-pathway" data-age="adults">
+          <header class="pathway-heading"><span class="pathway-number">03</span><div><h3 data-i18n="adultPath">Adults</h3><p data-i18n="adultPathDescription">Move from foundational learning to in depth study at a pace suited to your experience.</p></div></header>
+          <div class="pathway-levels">
+            <article class="course-level" data-level="basic"><span class="course-level-name" data-i18n="courseBasic">Basic</span><h4 data-i18n="adultBasicTitle">Introduction to Buddhism</h4><p data-i18n="adultBasicDescription">Explore the Buddha Dhamma, the Four Noble Truths, the Noble Eightfold Path, and core values.</p></article>
+            <article class="course-level" data-level="intermediate"><span class="course-level-name" data-i18n="courseIntermediate">Intermediate</span><h4 data-i18n="adultIntermediateTitle">Meditation &amp; scriptural study</h4><p data-i18n="adultIntermediateDescription">Study Samatha, Vipassana, mindfulness, and selected Buddhist texts with guidance.</p></article>
+            <article class="course-level" data-level="advanced"><span class="course-level-name" data-i18n="courseAdvanced">Advanced</span><h4 data-i18n="adultAdvancedTitle">Buddhist philosophy &amp; inquiry</h4><p data-i18n="adultAdvancedDescription">A deeper study of dependent origination, emptiness, the Middle Way, and right understanding.</p></article>
+          </div>
+        </article>
+
+        <article class="course-pathway" data-age="older">
+          <header class="pathway-heading"><span class="pathway-number">04</span><div><h3 data-i18n="olderPath">Older learners</h3><p data-i18n="olderPathDescription">Time for reflection, study, and practice in a welcoming learning community.</p></div></header>
+          <div class="pathway-levels">
+            <article class="course-level" data-level="basic"><span class="course-level-name" data-i18n="courseBasic">Basic</span><h4 data-i18n="olderBasicTitle">An introduction to Dhamma</h4><p data-i18n="olderBasicDescription">Explore Buddhist teachings and bring compassion and ethical conduct into daily life.</p></article>
+            <article class="course-level" data-level="intermediate"><span class="course-level-name" data-i18n="courseIntermediate">Intermediate</span><h4 data-i18n="olderIntermediateTitle">Calm &amp; insight</h4><p data-i18n="olderIntermediateDescription">Develop mindfulness and inner clarity through Samatha and Vipassana based practice.</p></article>
+            <article class="course-level" data-level="advanced"><span class="course-level-name" data-i18n="courseAdvanced">Advanced</span><h4 data-i18n="olderAdvancedTitle">Study &amp; discussion</h4><p data-i18n="olderAdvancedDescription">Take part in deeper conversations and shared study of Buddhist philosophy and texts.</p></article>
+          </div>
+        </article>
+      </div>
+      <p class="course-availability" data-i18n="courseAvailability">Course format, enrollment, and upcoming sessions are confirmed by the Mahavihar.</p>
+    </section>
+
+    <section class="course-values" aria-labelledby="course-values-heading">
+      <div class="page-width"><p class="eyebrow" data-i18n="valuesKicker">The principles that guide us</p><h2 id="course-values-heading" data-i18n="valuesTitle">Core values in every course</h2><div class="course-values-list"><span data-i18n="wisdomValue">Wisdom</span><span data-i18n="compassionValue">Compassion</span><span data-i18n="mettaValue">Loving kindness</span><span data-i18n="ethicsValue">Ethical conduct</span><span data-i18n="ahimsaValue">Non violence</span><span data-i18n="equalityValue">Equality</span></div></div>
+    </section>
+
+    <section class="course-contact" aria-labelledby="course-contact-heading"><div class="page-width course-contact-inner"><div><p class="eyebrow" data-i18n="contactKicker">You are welcome here</p><h2 id="course-contact-heading" data-i18n="courseContactHeading">Talk with us about learning</h2><p data-i18n="courseContactDescription">Contact the Mahavihar for enrollment, age group, course availability, and upcoming session details.</p></div><a class="contact-phone" href="tel:+919273510001">+91 92735 10001</a></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-main"><a class="brand footer-brand" href="index.html#home"><img class="brand-logo" src="logo%20mahakassap_mahavihar.png" alt=""><span class="brand-copy"><span class="brand-name">Buddhayan Mahasangh</span><span class="brand-place">Mahakassap Mahavihar</span></span></a><p class="footer-message" data-i18n="footerMessage">A place to return to what matters.</p>
+      <div class="social-links footer-social" aria-label="Social media" data-i18n-aria="socialMedia">
+          <a class="social-link social-link-facebook" href="https://www.facebook.com/Ven.bhanterajratan/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 21v-8h3l.5-3H13V8c0-1 .3-2 2-2h2V3h-3c-4 0-5 2-5 5v2H6v3h3v8z"/></svg></a>
+          <a class="social-link social-link-instagram" href="https://www.instagram.com/bhanterajratan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></a>
+          <a class="social-link social-link-youtube" href="https://www.youtube.com/channel/UC16654eT6mynVG7HDEfy4Bg/about" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.8V8.2l6.5 3.8z"/></svg></a>
+        </div></div>
+    <div class="page-width footer-bottom"><p data-i18n="copyright">All content copyright © Buddhayan Mahasangh </p></div>
+  </footer>
+</body>
+</html>
