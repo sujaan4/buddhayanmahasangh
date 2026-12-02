@@ -603,6 +603,20 @@ Object.assign(translations.mr, {
   registrationPrivacy: 'आपली माहिती गोपनीय ठेवली जाईल आणि तिचा वापर केवळ नोंदणी व कार्यक्रमांच्या अद्यतनांसाठी केला जाईल.'
 });
 
+Object.assign(translations.hi, {
+  constructionKicker: 'निर्माण कार्य की स्मृतियाँ',
+  constructionHeading: 'महाकस्सप महाविहार का निर्माण · शिंदे वस्ती, रावेत',
+  constructionPhotoCount: '३० तस्वीरें',
+  constructionFeatureCaption: 'निर्माण संग्रह · ०६'
+});
+
+Object.assign(translations.mr, {
+  constructionKicker: 'बांधकामाच्या आठवणी',
+  constructionHeading: 'महाकस्सप महाविहाराचे बांधकाम · शिंदे वस्ती, रावेत',
+  constructionPhotoCount: '३० छायाचित्रे',
+  constructionFeatureCaption: 'बांधकाम संग्रह · ०६'
+});
+
 const englishText = new Map(
   [...document.querySelectorAll('[data-i18n]')].map((element) => [element, element.textContent])
 );
@@ -732,6 +746,8 @@ if (menuToggle && primaryNav) {
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     closeMenu();
+    const openLightbox = document.querySelector('.lightbox[open]');
+    if (openLightbox) openLightbox.close();
   }
 });
 
