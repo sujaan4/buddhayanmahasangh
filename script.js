@@ -455,6 +455,154 @@ Object.assign(translations.mr, {
   dhammaTeachingCaption: 'धम्म प्रवचन आणि चर्चा'
 });
 
+Object.assign(translations.hi, {
+  newsPageTitle: 'समाचार | बुद्धायन महासंघ',
+  registrationPageTitle: 'पंजीकरण | बुद्धायन महासंघ',
+  registrationButton: 'पंजीकरण',
+  registrationSubmitting: 'पंजीकरण भेजा जा रहा है...',
+  registrationSuccess: 'पंजीकरण सफल रहा। महाकस्सप महाविहार समुदाय में आपका स्वागत है।',
+  registrationFailed: 'पंजीकरण पूरा नहीं हो सका। कृपया फिर से प्रयास करें।',
+  newsHeroKicker: 'स्मरण और धम्म का एक आयोजन',
+  newsTitle: 'जे सोंगखापा का स्मरण',
+  newsHeroDescription: 'तिब्बती बौद्ध गुरु और गेलुग परंपरा के संस्थापक जे सोंगखापा (लोबसांग द्रक्पा) के सम्मान में ध्यान, मंत्रोच्चार और धम्म प्रवचनों के लिए हमसे जुड़ें।',
+  tsongkhapaAlt: 'ध्यानमग्न जे सोंगखापा का पारंपरिक तिब्बती बौद्ध चित्र',
+  newsEventDateTime: 'कार्यक्रम की तारीख और समय',
+  eventDateLabel: 'तारीख',
+  eventTimeLabel: 'समय',
+  eventTime: 'शाम 6:00 बजे',
+  eventLocation: 'महाकस्सप महाविहार · शिंदे वस्ती, रावेत, पुणे',
+  findMahavihar: 'महाविहार का मार्ग देखें',
+  tsongkhapaName: 'जे सोंगखापा · लोबसांग द्रक्पा',
+  tsongkhapaKicker: 'तिब्बती बौद्ध गुरु · दार्शनिक',
+  tsongkhapaHeading: 'जे सोंगखापा के बारे में',
+  tsongkhapaBiographyBefore: 'जे सोंगखापा, जिन्हें लोबसांग द्रक्पा के नाम से भी जाना जाता है, तिब्बती बौद्ध भिक्षु, दार्शनिक और तांत्रिक योगी थे। उनकी शिक्षाओं से गेलुग परंपरा का विकास हुआ। 1357 में आम्दो में जन्मे, उन्होंने तिब्बत की सभी प्रमुख परंपराओं के आचार्यों से अध्ययन किया और कदाम्पा लोजोंग तथा लामरिम शिक्षाओं को वज्रयान साधना के साथ समन्वित किया। शून्यता के गहन विश्लेषण के लिए प्रसिद्ध, उन्होंने कठोर तर्क-विचार को ध्यान और भिक्षु अनुशासन के सख्त पालन के साथ जोड़ने पर बल दिया। उन्होंने ',
+  tsongkhapaBiographyBetween: ' और ',
+  tsongkhapaBiographyAfter: ' जैसे प्रमुख ग्रंथ लिखे, 1409 में गदेन मठ की स्थापना की और 18 खंडों में रचनाएँ छोड़ीं, जो आज भी तिब्बती बौद्ध धर्म को दिशा देती हैं।',
+  bornLabel: 'जन्म',
+  diedLabel: 'निधन',
+  newsProgrammeTime: 'गुरुवार · शाम 6:00 बजे',
+  newsProgrammeHeading: 'संध्या का कार्यक्रम',
+  newsMeditation: 'ध्यान',
+  newsMeditationDescription: 'शांति और चिंतन का एक निर्देशित सत्र।',
+  newsChanting: 'मंत्रोच्चार',
+  newsChantingDescription: 'समुदाय के साथ श्रद्धापूर्वक पाठ में शामिल हों।',
+  newsDhammaTalks: 'धम्म प्रवचन',
+  newsDhammaTalksDescription: 'प्रो. गेशे ङवांग समतेन, गेशे थुप्तेन यौंडेन और वंदनीय भन्ते रजरतन के विचार।',
+  newsInvitationKicker: 'सादर आमंत्रण',
+  newsInvitationHeading: 'स्मरण सभा में हमारे साथ जुड़ें',
+  newsInvitationDate: 'गुरुवार, 3 दिसंबर 2026 · शाम 6:00 बजे',
+  newsInvitationLocation: 'महाकस्सप महाविहार, शिंदे वस्ती, रावेत, पुणे',
+  newsInvitationDescription: 'सभी का स्वागत है। साधना और अध्ययन के इस समय को आपके साथ साझा करने की प्रतीक्षा है।',
+  registrationHeroKicker: 'सदस्यता पंजीकरण · पुणे, भारत',
+  registrationTitleFirst: 'हमारे साथ',
+  registrationTitleSecond: 'जुड़ें',
+  registrationHeroDescription: 'महाकस्सप महाविहार समुदाय का हिस्सा बनें और धम्म कार्यक्रमों, ध्यान, शिक्षाओं तथा सामुदायिक आयोजनों से जुड़े रहें।',
+  registrationHeroLocation: 'महाकस्सप महाविहार · रावेत',
+  beginRegistration: 'पंजीकरण शुरू करें',
+  puneIndia: 'पुणे, भारत',
+  registration: 'पंजीकरण',
+  registrationFormTitle: 'शुरुआत के लिए कुछ जानकारी',
+  registrationNoticeStart: 'आपकी जानकारी हमें आपका स्वागत करने और कार्यक्रमों से जुड़े अपडेट साझा करने में मदद करती है। जिन फ़ील्ड पर',
+  registrationNoticeEnd: 'का निशान है, वे आवश्यक हैं।',
+  registrationViharName: 'महाकस्सप महाविहार',
+  registrationAddress: 'रावेत, पुणे, महाराष्ट्र, भारत',
+  fullNameLabel: 'पूरा नाम',
+  fullNamePlaceholder: 'अपना पूरा नाम लिखें',
+  phoneLabel: 'संपर्क नंबर',
+  emailLabel: 'ईमेल पता',
+  emailPlaceholder: 'आपका ईमेल पता',
+  dateOfBirthLabel: 'जन्म तिथि',
+  qualificationLabel: 'उच्चतम शैक्षणिक योग्यता',
+  selectQualification: 'योग्यता चुनें',
+  primaryEducation: 'प्राथमिक शिक्षा',
+  secondaryEducation: 'माध्यमिक शिक्षा',
+  higherSecondary: 'उच्च माध्यमिक शिक्षा',
+  diploma: 'डिप्लोमा',
+  bachelorsDegree: 'स्नातक डिग्री',
+  mastersDegree: 'स्नातकोत्तर डिग्री',
+  doctorate: 'डॉक्टरेट',
+  otherQualification: 'अन्य',
+  addressLabel: 'पता',
+  addressPlaceholder: 'अपना पता लिखें',
+  registrationConsent: 'मैं पुष्टि करता/करती हूँ कि ऊपर दी गई जानकारी सही है और ईमेल तथा WhatsApp पर कार्यक्रम अपडेट पाने के लिए सहमत हूँ।',
+  completeRegistration: 'पंजीकरण पूरा करें',
+  registrationPrivacy: 'आपकी जानकारी गोपनीय रखी जाएगी और इसका उपयोग केवल पंजीकरण तथा कार्यक्रम अपडेट के लिए होगा।'
+});
+
+Object.assign(translations.mr, {
+  newsPageTitle: 'बातम्या | बुद्धायन महासंघ',
+  registrationPageTitle: 'नोंदणी | बुद्धायन महासंघ',
+  registrationButton: 'नोंदणी',
+  registrationSubmitting: 'नोंदणी पाठवली जात आहे...',
+  registrationSuccess: 'नोंदणी यशस्वी झाली. महाकस्सप महाविहार समुदायात आपले स्वागत आहे.',
+  registrationFailed: 'नोंदणी पूर्ण होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.',
+  newsHeroKicker: 'स्मरण आणि धम्माचा कार्यक्रम',
+  newsTitle: 'जे सोंगखापा यांचे स्मरण',
+  newsHeroDescription: 'तिबेटी बौद्ध गुरु आणि गेलुग परंपरेचे संस्थापक जे सोंगखापा (लोबसांग द्रक्पा) यांच्या सन्मानार्थ ध्यान, पठण आणि धम्म प्रवचनांसाठी आमच्यासोबत सहभागी व्हा.',
+  tsongkhapaAlt: 'ध्यानमग्न जे सोंगखापा यांचे पारंपरिक तिबेटी बौद्ध चित्र',
+  newsEventDateTime: 'कार्यक्रमाची तारीख आणि वेळ',
+  eventDateLabel: 'तारीख',
+  eventTimeLabel: 'वेळ',
+  eventTime: 'सायंकाळी ६:००',
+  eventLocation: 'महाकस्सप महाविहार · शिंदे वस्ती, रावेत, पुणे',
+  findMahavihar: 'महाविहाराचा मार्ग पहा',
+  tsongkhapaName: 'जे सोंगखापा · लोबसांग द्रक्पा',
+  tsongkhapaKicker: 'तिबेटी बौद्ध गुरु · तत्त्वज्ञ',
+  tsongkhapaHeading: 'जे सोंगखापा यांच्याविषयी',
+  tsongkhapaBiographyBefore: 'जे सोंगखापा, ज्यांना लोबसांग द्रक्पा म्हणूनही ओळखले जाते, हे तिबेटी बौद्ध भिक्षू, तत्त्वज्ञ आणि तांत्रिक योगी होते. त्यांच्या शिकवणुकीतून गेलुग परंपरेचा विकास झाला. 1357 मध्ये आम्दो येथे जन्मलेल्या सोंगखापा यांनी तिबेटमधील सर्व प्रमुख परंपरांच्या आचार्यांकडून अध्ययन केले आणि कदाम्पा लोजोंग व लामरिम शिकवणुकींची वज्रयान साधनेशी सांगड घातली. शून्यतेच्या सखोल विश्लेषणासाठी प्रसिद्ध असलेल्या त्यांनी कठोर तर्कविचार, ध्यान आणि भिक्षुशिस्तीचे काटेकोर पालन यांचा समन्वय साधण्यावर भर दिला. त्यांनी ',
+  tsongkhapaBiographyBetween: ' आणि ',
+  tsongkhapaBiographyAfter: ' यांसारखे महत्त्वाचे ग्रंथ लिहिले, 1409 मध्ये गदेन मठाची स्थापना केली आणि 18 खंडांचे लेखन मागे ठेवले; त्याचा तिबेटी बौद्ध धर्मावर आजही प्रभाव आहे.',
+  bornLabel: 'जन्म',
+  diedLabel: 'निधन',
+  newsProgrammeTime: 'गुरुवार · सायंकाळी ६:००',
+  newsProgrammeHeading: 'सायंकाळचा कार्यक्रम',
+  newsMeditation: 'ध्यान',
+  newsMeditationDescription: 'शांतता आणि चिंतनासाठी मार्गदर्शित सत्र.',
+  newsChanting: 'पठण',
+  newsChantingDescription: 'समुदायासोबत श्रद्धापूर्वक पठणात सहभागी व्हा.',
+  newsDhammaTalks: 'धम्म प्रवचने',
+  newsDhammaTalksDescription: 'प्रा. गेशे ङवांग समतेन, गेशे थुप्तेन यौंडेन आणि वंदनीय भन्ते राजरत्न यांचे चिंतन.',
+  newsInvitationKicker: 'आपुलकीचे निमंत्रण',
+  newsInvitationHeading: 'स्मरण कार्यक्रमात सहभागी व्हा',
+  newsInvitationDate: 'गुरुवार, 3 डिसेंबर 2026 · सायंकाळी ६:००',
+  newsInvitationLocation: 'महाकस्सप महाविहार, शिंदे वस्ती, रावेत, पुणे',
+  newsInvitationDescription: 'सर्वांचे स्वागत आहे. साधना आणि अध्ययनाचा हा वेळ आपल्यासोबत घालवण्यास आम्ही उत्सुक आहोत.',
+  registrationHeroKicker: 'सभासद नोंदणी · पुणे, भारत',
+  registrationTitleFirst: 'आमच्या',
+  registrationTitleSecond: 'समुदायात सहभागी व्हा',
+  registrationHeroDescription: 'महाकस्सप महाविहार समुदायाचा भाग व्हा आणि धम्म कार्यक्रम, ध्यान, शिकवण व सामुदायिक उपक्रमांशी जोडलेले रहा.',
+  registrationHeroLocation: 'महाकस्सप महाविहार · रावेत',
+  beginRegistration: 'नोंदणी सुरू करा',
+  puneIndia: 'पुणे, भारत',
+  registration: 'नोंदणी',
+  registrationFormTitle: 'सुरुवात करण्यासाठी काही माहिती',
+  registrationNoticeStart: 'आपली माहिती आम्हाला आपले स्वागत करण्यास आणि कार्यक्रमांशी संबंधित अद्यतने पाठविण्यास मदत करते. ',
+  registrationNoticeEnd: 'खूण असलेली माहिती भरणे आवश्यक आहे.',
+  registrationViharName: 'महाकस्सप महाविहार',
+  registrationAddress: 'रावेत, पुणे, महाराष्ट्र, भारत',
+  fullNameLabel: 'पूर्ण नाव',
+  fullNamePlaceholder: 'आपले पूर्ण नाव लिहा',
+  phoneLabel: 'संपर्क क्रमांक',
+  emailLabel: 'ईमेल पत्ता',
+  emailPlaceholder: 'आपला ईमेल पत्ता',
+  dateOfBirthLabel: 'जन्मतारीख',
+  qualificationLabel: 'उच्चतम शैक्षणिक पात्रता',
+  selectQualification: 'पात्रता निवडा',
+  primaryEducation: 'प्राथमिक शिक्षण',
+  secondaryEducation: 'माध्यमिक शिक्षण',
+  higherSecondary: 'उच्च माध्यमिक शिक्षण',
+  diploma: 'पदविका',
+  bachelorsDegree: 'पदवी',
+  mastersDegree: 'पदव्युत्तर पदवी',
+  doctorate: 'डॉक्टरेट',
+  otherQualification: 'इतर',
+  addressLabel: 'पत्ता',
+  addressPlaceholder: 'आपला पत्ता लिहा',
+  registrationConsent: 'वर दिलेली माहिती अचूक असल्याची मी पुष्टी करतो/करते आणि ईमेल व WhatsApp द्वारे कार्यक्रमांची अद्यतने मिळण्यास सहमती देतो/देते.',
+  completeRegistration: 'नोंदणी पूर्ण करा',
+  registrationPrivacy: 'आपली माहिती गोपनीय ठेवली जाईल आणि तिचा वापर केवळ नोंदणी व कार्यक्रमांच्या अद्यतनांसाठी केला जाईल.'
+});
+
 const englishText = new Map(
   [...document.querySelectorAll('[data-i18n]')].map((element) => [element, element.textContent])
 );
@@ -470,6 +618,8 @@ const englishDates = new Map(
 const englishPlaceholders = new Map(
   [...document.querySelectorAll('[data-i18n-placeholder]')].map((element) => [element, element.getAttribute('placeholder')])
 );
+const englishTitle = document.title;
+const pageTitle = document.querySelector('title');
 const languageButtons = document.querySelectorAll('[data-language]');
 const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
@@ -480,7 +630,7 @@ document.querySelectorAll('.site-header .live-button').forEach((link) => {
   if (!label) return;
   link.href = 'registration.html';
   link.removeAttribute('aria-current');
-  label.removeAttribute('data-i18n');
+  label.dataset.i18n = 'registrationButton';
   label.textContent = 'Registration';
 });
 
@@ -507,6 +657,10 @@ function setLanguage(language, save = true) {
   document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
     element.setAttribute('placeholder', copy[element.dataset.i18nPlaceholder] ?? englishPlaceholders.get(element));
   });
+
+  if (pageTitle && pageTitle.dataset.i18nTitle) {
+    document.title = copy[pageTitle.dataset.i18nTitle] || englishTitle;
+  }
 
   document.querySelectorAll('[data-localized-date]').forEach((element) => {
     element.textContent = language === 'en'
@@ -638,8 +792,13 @@ if (membershipForm) {
     event.preventDefault();
     const submitButton = membershipForm.querySelector('button[type="submit"]');
     const status = membershipForm.querySelector('#membership-status');
+    const setStatus = (key, english) => {
+      status.dataset.i18n = key;
+      englishText.set(status, english);
+      status.textContent = translations[currentLanguage]?.[key] || english;
+    };
     submitButton.disabled = true;
-    status.textContent = 'Submitting your registration...';
+    setStatus('registrationSubmitting', 'Submitting your registration...');
 
     const formData = new FormData(membershipForm);
     const payload = Object.fromEntries(formData.entries());
@@ -654,10 +813,15 @@ if (membershipForm) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Registration failed');
 
-      status.textContent = 'Registration successful. Welcome to the Mahakassap Mahavihar community.';
+      setStatus('registrationSuccess', 'Registration successful. Welcome to the Mahakassap Mahavihar community.');
       membershipForm.reset();
     } catch (error) {
-      status.textContent = error.message || 'Registration could not be completed. Please try again.';
+      if (error.message) {
+        status.removeAttribute('data-i18n');
+        status.textContent = error.message;
+      } else {
+        setStatus('registrationFailed', 'Registration could not be completed. Please try again.');
+      }
     } finally {
       submitButton.disabled = false;
     }
