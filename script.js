@@ -241,7 +241,7 @@ const translations = {
 };
 
 Object.assign(translations.hi, {
-  navHistory: 'इतिहास', navTeachings: 'धम्म शिक्षाएँ', navPrograms: 'कार्यक्रम', navContact: 'संपर्क',
+  navTeachings: 'धम्म शिक्षाएँ', navPrograms: 'कार्यक्रम', navContact: 'संपर्क',
   picturesHeading: 'महाविहार और उसके मार्गदर्शक',
   heroKicker: 'पुणे का बौद्ध समुदाय', heroTitleFirst: 'बुद्धायन', heroTitleSecond: 'महासंघ',
   heroDescription: 'पुणे में स्थित बौद्ध भिक्षु संगठन, जो सभी प्राणियों के कल्याण और सुख के लिए बुद्ध की शिक्षाओं का संरक्षण, अभ्यास और प्रसार करता है।',
@@ -307,7 +307,7 @@ Object.assign(translations.hi, {
 });
 
 Object.assign(translations.mr, {
-  navHistory: 'इतिहास', navTeachings: 'धम्म शिकवण', navPrograms: 'कार्यक्रम', navContact: 'संपर्क',
+  navTeachings: 'धम्म शिकवण', navPrograms: 'कार्यक्रम', navContact: 'संपर्क',
   picturesHeading: 'महाविहार आणि त्यांचे मार्गदर्शक',
   heroKicker: 'पुण्यातील बौद्ध समुदाय', heroTitleFirst: 'बुद्धायन', heroTitleSecond: 'महासंघ',
   heroDescription: 'पुण्यातील बौद्ध भिक्षुसंघटना, सर्व प्राण्यांच्या कल्याणासाठी आणि सुखासाठी बुद्धांच्या शिकवणींचे जतन, आचरण आणि प्रसार करणारी संस्था.',
