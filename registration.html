@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#752b32">
+  <meta name="description" content="Register to join the Mahakassap Mahavihar community.">
+  <title>Registration | Buddhayan Mahasangh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="registration">
+  <a class="skip-link" href="#main" data-i18n="skipContent">Skip to content</a>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="languages" role="group" aria-label="Select language" data-i18n-aria="selectLanguage">
+        <button class="language-button" type="button" lang="en" data-language="en" aria-pressed="true" aria-label="English">EN</button>
+        <span aria-hidden="true">/</span>
+        <button class="language-button" type="button" lang="hi" data-language="hi" aria-pressed="false" aria-label="Hindi">हिन्दी</button>
+        <span aria-hidden="true">/</span>
+        <button class="language-button" type="button" lang="mr" data-language="mr" aria-pressed="false" aria-label="Marathi">मराठी</button>
+      </div>
+      <div class="utility-right"><span class="utility-note" data-i18n="utilityNote">A place for learning, reflection &amp; community</span></div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="brand-row page-width">
+      <a class="brand" href="index.html#home" aria-label="Buddhayan Mahasangh home">
+        <img class="brand-logo" src="logo%20mahakassap_mahavihar.png" alt="">
+        <span class="brand-copy"><span class="brand-name">Buddhayan Mahasangh</span><span class="brand-place">Mahakassap Mahavihar</span></span>
+      </a>
+      <a class="live-button" href="registration.html" aria-current="page"><span class="live-dot" aria-hidden="true"></span><span>Registration</span><span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+      <div class="nav-inner page-width">
+        <a href="index.html#home" data-i18n="navHome">Home</a>
+        <a href="news.html" data-i18n="navNews">News</a>
+        <a href="about-vihar.html" data-i18n="navAbout">About Vihar</a>
+        <a href="history.html" data-i18n="navHistory">Our History</a>
+        <a href="teachings.html" data-i18n="navTeachings">Teachings</a>
+        <a href="courses.html" data-i18n="navCourses">Courses</a>
+        <a href="programs.html" data-i18n="navPrograms">Programs</a>
+        <a href="pictures.html" data-i18n="navPictures">In Pictures</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero registration-hero" aria-labelledby="registration-title">
+      <img class="hero-image" src="Mahakassap%20Mahavihar%20Image.jpg" alt="Mahakassap Mahavihar in Ravet" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content page-width">
+        <p class="eyebrow hero-eyebrow"><span></span><span>Membership registration · Pune, India</span></p>
+        <h1 id="registration-title">Join our<br>community</h1>
+        <p class="hero-description">Become part of Mahakassap Mahavihar and stay connected with Dhamma programs, meditation, teachings, and community events.</p>
+        <div class="hero-meta"><span>Mahakassap Mahavihar · Ravet</span></div>
+        <a class="hero-link" href="#membership-form"><span>Begin your registration</span><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-caption"><span>A place for learning, reflection &amp; community</span><span class="caption-rule"></span><span>Pune, India</span></div>
+    </section>
+
+    <section class="membership-registration-section" aria-labelledby="member-form-title">
+      <div class="page-width membership-registration-inner">
+        <div class="membership-registration-intro">
+          <p class="eyebrow">Registration</p>
+          <h2 id="member-form-title">A few details to get started</h2>
+          <p>Your information helps us welcome you and share relevant program updates. Fields marked with <span aria-hidden="true">*</span> are required.</p>
+          <p class="membership-registration-note">Mahakassap Mahavihar<br>Ravet, Pune, Maharashtra, India</p>
+        </div>
+        <form id="membership-form" class="membership-registration-form">
+          <div class="member-form-grid">
+            <label>Full name <span aria-hidden="true">*</span><input name="full_name" type="text" autocomplete="name" placeholder="Enter your full name" required maxlength="100"></label>
+            <label>Contact number <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required maxlength="20"></label>
+            <label>Email address <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+            <label>Date of birth<input name="date_of_birth" type="date" autocomplete="bday"></label>
+            <label class="member-form-wide">Highest qualification <span aria-hidden="true">*</span>
+              <select name="qualification" required>
+                <option value="" selected disabled>Select qualification</option>
+                <option value="Primary education">Primary education</option>
+                <option value="Secondary education">Secondary education</option>
+                <option value="Higher secondary">Higher secondary</option>
+                <option value="Diploma">Diploma</option>
+                <option value="Bachelor's degree">Bachelor's degree</option>
+                <option value="Master's degree">Master's degree</option>
+                <option value="Doctorate">Doctorate</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="member-form-wide">Address
+              <textarea name="address" rows="3" autocomplete="street-address" maxlength="500" placeholder="Enter your address"></textarea>
+            </label>
+          </div>
+          <label class="member-consent">
+            <input name="consent" type="checkbox" required>
+            <span>I confirm that the information provided above is accurate and agree to receive program updates by email and WhatsApp.</span>
+          </label>
+          <button class="member-submit" type="submit">Complete registration <span aria-hidden="true">→</span></button>
+          <p id="membership-status" class="member-status" role="status" aria-live="polite"></p>
+          <p class="member-privacy">Your information is kept private and used only for registration and program updates.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-main">
+      <a class="brand footer-brand" href="index.html#home">
+        <img class="brand-logo" src="logo%20mahakassap_mahavihar.png" alt="">
+        <span class="brand-copy"><span class="brand-name">Buddhayan Mahasangh</span><span class="brand-place">Mahakassap Mahavihar</span></span>
+      </a>
+      <p class="footer-message" data-i18n="footerMessage">A place to return to what matters.</p>
+      <div class="social-links footer-social" aria-label="Social media" data-i18n-aria="socialMedia">
+        <a class="social-link social-link-facebook" href="https://www.facebook.com/Ven.bhanterajratan/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 21v-8h3l.5-3H13V8c0-1 .3-2 2-2h2V3h-3c-4 0-5 2-5 5v2H6v3h3v8z"/></svg></a>
+        <a class="social-link social-link-instagram" href="https://www.instagram.com/bhanterajratan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg></a>
+        <a class="social-link social-link-youtube" href="https://www.youtube.com/channel/UC16654eT6mynVG7HDEfy4Bg/about" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.8V8.2l6.5 3.8z"/></svg></a>
+      </div>
+    </div>
+    <div class="page-width footer-bottom"><p data-i18n="copyright">All content copyright © Buddhayan Mahasangh</p></div>
+  </footer>
+</body>
+</html>

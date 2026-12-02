@@ -475,6 +475,15 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
 let currentLanguage = 'en';
 
+document.querySelectorAll('.site-header .live-button').forEach((link) => {
+  const label = link.querySelector('[data-i18n="contact"]');
+  if (!label) return;
+  link.href = 'registration.html';
+  link.removeAttribute('aria-current');
+  label.removeAttribute('data-i18n');
+  label.textContent = 'Registration';
+});
+
 function setLanguage(language, save = true) {
   if (language !== 'en' && !translations[language]) return;
 
@@ -621,4 +630,36 @@ if (courseFilters) {
   ageFilter.addEventListener('change', updateCourseList);
   levelFilter.addEventListener('change', updateCourseList);
   updateCourseList();
+}
+
+const membershipForm = document.querySelector('#membership-form');
+if (membershipForm) {
+  membershipForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = membershipForm.querySelector('button[type="submit"]');
+    const status = membershipForm.querySelector('#membership-status');
+    submitButton.disabled = true;
+    status.textContent = 'Submitting your registration...';
+
+    const formData = new FormData(membershipForm);
+    const payload = Object.fromEntries(formData.entries());
+    payload.consent = formData.get('consent') === 'on';
+
+    try {
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Registration failed');
+
+      status.textContent = 'Registration successful. Welcome to the Mahakassap Mahavihar community.';
+      membershipForm.reset();
+    } catch (error) {
+      status.textContent = error.message || 'Registration could not be completed. Please try again.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 }
