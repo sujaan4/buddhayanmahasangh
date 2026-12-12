@@ -37,7 +37,7 @@ import {
   ref,
   uploadBytes
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
-import { firebaseConfig } from "../firebase-config.js";
+import { firebaseConfig } from "./firebase-config.js";
 
 export const firebaseReady = Object.values(firebaseConfig).every(
   (value) => typeof value === "string" && value.length > 0 && !value.startsWith("YOUR_")
@@ -86,7 +86,7 @@ export {
 };
 
 export function firebaseSetupMessage() {
-  return "Firebase is not configured yet. Add your Firebase web app values to firebase-config.js.";
+  return "Firebase is not configured yet. Add your Firebase Web App values to firebase-config.js.";
 }
 
 export function authErrorMessage(error) {

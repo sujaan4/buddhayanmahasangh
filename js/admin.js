@@ -20,7 +20,7 @@ import {
   updateDoc,
   uploadBytes,
   setDoc
-} from "./firebase-client.js";
+} from "../firebase.js";
 
 const status = document.querySelector("#admin-status");
 const content = document.querySelector("#admin-content");

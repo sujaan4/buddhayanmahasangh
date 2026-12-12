@@ -12,7 +12,7 @@ import {
   setDoc,
   setMessage,
   updateProfile
-} from "./firebase-client.js";
+} from "../firebase.js";
 
 const form = document.querySelector("#membership-form");
 const status = document.querySelector("#membership-status");

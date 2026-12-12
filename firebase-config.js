@@ -1,9 +1,10 @@
-// Firebase web configuration is public. Firestore and Storage rules protect data.
+// Firebase Web App configuration is public. Security rules protect data.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_FIREBASE_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_FIREBASE_PROJECT_ID",
-  storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyCoT2Bdc07aZ3h1Tp2LgY6vdNA3DBaizA8",
+  authDomain: "buddhayan-community.firebaseapp.com",
+  projectId: "buddhayan-community",
+  storageBucket: "buddhayan-community.firebasestorage.app",
+  messagingSenderId: "775998764930",
+  appId: "1:775998764930:web:bbe7e4af94aa5323d8c19b",
+  measurementId: "G-GVF508ZXWX"
 };

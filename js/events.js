@@ -15,7 +15,7 @@ import {
   serverTimestamp,
   setMessage,
   where
-} from "./firebase-client.js";
+} from "../firebase.js";
 
 const list = document.querySelector("#events-list");
 const status = document.querySelector("#events-status");

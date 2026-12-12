@@ -12,7 +12,7 @@ import {
   setMessage,
   signInWithEmailAndPassword,
   signOut
-} from "./firebase-client.js";
+} from "../firebase.js";
 
 const form = document.querySelector("#login-form");
 const status = document.querySelector("#login-status");

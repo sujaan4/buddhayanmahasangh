@@ -18,7 +18,7 @@ import {
   signOut,
   updateDoc,
   where
-} from "./firebase-client.js";
+} from "../firebase.js";
 
 const status = document.querySelector("#dashboard-status");
 const profileForm = document.querySelector("#profile-form");
