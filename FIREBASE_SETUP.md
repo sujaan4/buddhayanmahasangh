@@ -8,7 +8,9 @@ not a Netlify API and is no longer the account or membership database.
 ## 1. Create and configure Firebase
 
 1. Create a Firebase project and register a Web app.
-2. In **Authentication → Sign-in method**, enable **Email/Password**.
+2. Open **Authentication** and choose **Get started** if Firebase Authentication
+   has not been initialized for this project. In **Sign-in method**, enable and
+   save the **Email/Password** provider.
 3. In **Authentication → Settings → Authorized domains**, add the exact
    `*.netlify.app` site domain and every custom domain used by the site. Add
    `localhost` for local HTTP development.

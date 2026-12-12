@@ -91,6 +91,7 @@ export function firebaseSetupMessage() {
 
 export function authErrorMessage(error) {
   const messages = {
+    "auth/configuration-not-found": "Firebase Authentication is not enabled for this project. In Firebase Console, open Authentication, choose Get started if prompted, then enable Email/Password sign-in.",
     "auth/email-already-in-use": "An account with this email already exists. Please sign in instead.",
     "auth/invalid-email": "Enter a valid email address.",
     "auth/invalid-credential": "The email or password is incorrect.",
