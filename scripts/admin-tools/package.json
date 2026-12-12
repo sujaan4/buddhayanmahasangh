@@ -1,0 +1,11 @@
+{
+  "name": "buddhayan-admin-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "provision-admin": "node provision-admin.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  }
+}

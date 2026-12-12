@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script type="module" src="js/signup.js"></script>
 </head>
 <body data-page="registration">
   <a class="skip-link" href="#main" data-i18n="skipContent">Skip to content</a>
@@ -71,11 +72,13 @@
           <p><span data-i18n="registrationNoticeStart">Your information helps us welcome you and share relevant program updates. Fields marked with</span> <span aria-hidden="true">*</span> <span data-i18n="registrationNoticeEnd">are required.</span></p>
           <p class="membership-registration-note"><span data-i18n="registrationViharName">Mahakassap Mahavihar</span><br><span data-i18n="registrationAddress">Ravet, Pune, Maharashtra, India</span></p>
         </div>
-        <form id="membership-form" class="membership-registration-form">
+        <form id="membership-form" class="membership-registration-form" data-firebase-signup>
           <div class="member-form-grid">
             <label><span data-i18n="fullNameLabel">Full name</span> <span aria-hidden="true">*</span><input name="full_name" type="text" autocomplete="name" placeholder="Enter your full name" data-i18n-placeholder="fullNamePlaceholder" required maxlength="100"></label>
             <label><span data-i18n="phoneLabel">Contact number</span> <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required maxlength="20"></label>
             <label><span data-i18n="emailLabel">Email address</span> <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="emailPlaceholder" required maxlength="254"></label>
+            <label><span>Password</span> <span aria-hidden="true">*</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label><span>Confirm password</span> <span aria-hidden="true">*</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
             <label><span data-i18n="dateOfBirthLabel">Date of birth</span><input name="date_of_birth" type="date" autocomplete="bday"></label>
             <label class="member-form-wide"><span data-i18n="qualificationLabel">Highest qualification</span> <span aria-hidden="true">*</span>
               <select name="qualification" required>
@@ -100,6 +103,7 @@
           </label>
           <button class="member-submit" type="submit"><span data-i18n="completeRegistration">Complete registration</span> <span aria-hidden="true">→</span></button>
           <p id="membership-status" class="member-status" role="status" aria-live="polite"></p>
+          <p class="member-privacy">Already a member? <a href="login.html">Sign in</a> · <a href="events.html">Browse events</a></p>
           <p class="member-privacy" data-i18n="registrationPrivacy">Your information is kept private and used only for registration and program updates.</p>
         </form>
       </div>

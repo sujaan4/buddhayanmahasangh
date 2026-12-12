@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#752b32">
+  <meta name="description" content="Sign in to your Buddhayan Mahasangh community membership.">
+  <title>Member sign in | Buddhayan Mahasangh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="community.css">
+  <script src="script.js" defer></script>
+  <script type="module" src="js/login.js"></script>
+</head>
+<body data-page="member-login">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="brand-row page-width">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo%20mahakassap_mahavihar.png" alt=""><span class="brand-copy"><span class="brand-name">Buddhayan Mahasangh</span><span class="brand-place">Mahakassap Mahavihar</span></span></a>
+      <a class="live-button" href="registration.html">Join the community <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><div class="nav-inner page-width">
+      <a href="index.html">Home</a><a href="events.html">Events</a><a href="registration.html">Membership</a><a href="dashboard.html">Dashboard</a><a href="login.html" aria-current="page">Member login</a>
+    </div></nav>
+  </header>
+  <main id="main" class="community-main">
+    <div class="page-width">
+      <div class="community-heading"><p class="eyebrow">Community membership</p><h1>Welcome back</h1><p>Sign in to view your membership and manage your event registrations.</p></div>
+      <section class="community-panel" aria-label="Sign in">
+        <form id="login-form" class="community-form">
+          <div class="community-form-grid">
+            <label class="community-wide">Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            <label class="community-wide">Password<input name="password" type="password" autocomplete="current-password" required></label>
+          </div>
+          <div class="community-actions"><button class="community-button" type="submit">Sign in</button><button id="reset-password" class="community-button secondary" type="button">Send password reset</button></div>
+          <p id="login-status" class="community-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="community-help">New to the community? <a class="community-link" href="registration.html">Register for free</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="community-footer"><div class="page-width">Buddhayan Mahasangh · Mahakassap Mahavihar</div></footer>
+</body>
+</html>

@@ -641,6 +641,19 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
 let currentLanguage = 'en';
 
+document.querySelectorAll('.nav-inner').forEach((nav) => {
+  [
+    ['events.html', 'Events'],
+    ['login.html', 'Member login']
+  ].forEach(([href, label]) => {
+    if (nav.querySelector(`a[href="${href}"]`)) return;
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    nav.append(link);
+  });
+});
+
 document.querySelectorAll('.site-header .live-button').forEach((link) => {
   const label = link.querySelector('[data-i18n="contact"]');
   if (!label) return;
@@ -805,7 +818,7 @@ if (courseFilters) {
 }
 
 const membershipForm = document.querySelector('#membership-form');
-if (membershipForm) {
+if (membershipForm && !membershipForm.hasAttribute('data-firebase-signup')) {
   membershipForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const submitButton = membershipForm.querySelector('button[type="submit"]');

@@ -1,0 +1,204 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function userPath(userId) {
+      return /databases/$(database)/documents/users/$(userId);
+    }
+
+    function eventPath(eventId) {
+      return /databases/$(database)/documents/events/$(eventId);
+    }
+
+    function registrationPath(eventId, userId) {
+      return /databases/$(database)/documents/eventRegistrations/$(eventId + '_' + userId);
+    }
+
+    function validNewUser(userId) {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'fullName', 'email', 'phone', 'dateOfBirth', 'qualification', 'address',
+          'consent', 'membershipId', 'membershipStatus', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'email', 'phone', 'dateOfBirth', 'qualification', 'address',
+          'consent', 'membershipId', 'membershipStatus', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 100
+        && data.email is string && data.email == request.auth.token.email
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20
+        && data.dateOfBirth is string && data.dateOfBirth.size() <= 10
+        && data.qualification is string && data.qualification.size() <= 100
+        && data.address is string && data.address.size() <= 500
+        && data.consent == true
+        && data.membershipId == 'BM-' + userId
+        && data.membershipStatus == 'active'
+        && data.role == 'member'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function validEvent() {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'eventName', 'description', 'imageUrl', 'eventDate', 'eventTime',
+          'eventDateTime', 'location', 'capacity', 'registrationCount',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'eventName', 'description', 'imageUrl', 'eventDate', 'eventTime',
+          'eventDateTime', 'location', 'capacity', 'registrationCount',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.eventName is string && data.eventName.size() > 0 && data.eventName.size() <= 120
+        && data.description is string && data.description.size() <= 5000
+        && data.imageUrl is string && data.imageUrl.size() <= 2048
+        && data.eventDate is string && data.eventDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.eventTime is string && data.eventTime.matches('^\\d{2}:\\d{2}$')
+        && data.eventDateTime is timestamp
+        && data.location is string && data.location.size() > 0 && data.location.size() <= 300
+        && (data.capacity == null || (data.capacity is int && data.capacity > 0))
+        && data.registrationCount is int && data.registrationCount >= 0
+        && (data.capacity == null || data.registrationCount <= data.capacity)
+        && data.status in ['draft', 'published', 'cancelled', 'deleted']
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function canIncreaseRegistrationCount(eventId) {
+      let registration = getAfter(registrationPath(eventId, request.auth.uid)).data;
+      return signedIn()
+        && resource.data.status == 'published'
+        && resource.data.eventDateTime > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['registrationCount'])
+        && request.resource.data.registrationCount == resource.data.registrationCount + 1
+        && (resource.data.capacity == null || request.resource.data.registrationCount <= resource.data.capacity)
+        && !exists(registrationPath(eventId, request.auth.uid))
+        && registration.eventId == eventId
+        && registration.userId == request.auth.uid
+        && registration.registrationStatus == 'registered';
+    }
+
+    function canDecreaseRegistrationCount(eventId) {
+      let registration = getAfter(registrationPath(eventId, request.auth.uid)).data;
+      let existingRegistration = get(registrationPath(eventId, request.auth.uid)).data;
+      return signedIn()
+        && resource.data.status == 'published'
+        && resource.data.eventDateTime > request.time
+        && resource.data.registrationCount > 0
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['registrationCount'])
+        && request.resource.data.registrationCount == resource.data.registrationCount - 1
+        && existingRegistration.registrationStatus == 'registered'
+        && registration.registrationStatus == 'cancelled'
+        && registration.userId == request.auth.uid;
+    }
+
+    function validRegistrationCreate(registrationId) {
+      let data = request.resource.data;
+      let event = get(eventPath(data.eventId)).data;
+      let user = get(userPath(request.auth.uid)).data;
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && data.keys().hasAll([
+          'userId', 'eventId', 'eventName', 'eventDateTime', 'eventTime',
+          'location', 'memberName', 'memberEmail', 'membershipId',
+          'registeredAt', 'registrationStatus'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'eventId', 'eventName', 'eventDateTime', 'eventTime',
+          'location', 'memberName', 'memberEmail', 'membershipId',
+          'registeredAt', 'registrationStatus'
+        ])
+        && data.userId == request.auth.uid
+        && data.eventId is string
+        && registrationId == data.eventId + '_' + request.auth.uid
+        && !exists(registrationPath(data.eventId, request.auth.uid))
+        && user.membershipStatus == 'active'
+        && data.memberName == user.fullName
+        && data.memberEmail == user.email
+        && data.membershipId == user.membershipId
+        && data.eventName == event.eventName
+        && data.eventDateTime == event.eventDateTime
+        && data.eventTime == event.eventTime
+        && data.location == event.location
+        && data.registeredAt == request.time
+        && data.registrationStatus == 'registered'
+        && event.status == 'published'
+        && event.eventDateTime > request.time
+        && event.registrationCount is int
+        && (event.capacity == null || event.registrationCount < event.capacity)
+        && getAfter(eventPath(data.eventId)).data.registrationCount == event.registrationCount + 1;
+    }
+
+    function validRegistrationCancellation() {
+      let event = get(eventPath(resource.data.eventId)).data;
+      return signedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.registrationStatus == 'registered'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'registrationStatus', 'cancelledAt'
+        ])
+        && request.resource.data.registrationStatus == 'cancelled'
+        && request.resource.data.cancelledAt == request.time
+        && event.status == 'published'
+        && event.eventDateTime > request.time
+        && getAfter(eventPath(resource.data.eventId)).data.registrationCount == event.registrationCount - 1;
+    }
+
+    match /users/{userId} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == userId);
+      allow list: if isAdmin();
+      allow create: if signedIn() && request.auth.uid == userId && validNewUser(userId);
+      allow update: if isAdmin()
+        ? request.resource.data.diff(resource.data).affectedKeys().hasOnly(['membershipStatus', 'updatedAt'])
+          && request.resource.data.membershipStatus in ['active', 'inactive']
+          && request.resource.data.updatedAt == request.time
+        : signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'fullName', 'phone', 'dateOfBirth', 'qualification', 'address', 'updatedAt'
+          ])
+          && request.resource.data.fullName is string
+          && request.resource.data.fullName.size() > 0
+          && request.resource.data.fullName.size() <= 100
+          && request.resource.data.phone is string
+          && request.resource.data.phone.size() >= 7
+          && request.resource.data.phone.size() <= 20
+          && request.resource.data.dateOfBirth is string
+          && request.resource.data.dateOfBirth.size() <= 10
+          && request.resource.data.qualification is string
+          && request.resource.data.qualification.size() <= 100
+          && request.resource.data.address is string
+          && request.resource.data.address.size() <= 500
+          && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /events/{eventId} {
+      allow get: if isAdmin()
+        || resource.data.status == 'published'
+        || (signedIn() && exists(registrationPath(eventId, request.auth.uid)));
+      allow list: if isAdmin() || resource.data.status == 'published';
+      allow create: if isAdmin() && validEvent();
+      allow update: if (isAdmin() && validEvent())
+        || canIncreaseRegistrationCount(eventId)
+        || canDecreaseRegistrationCount(eventId);
+      allow delete: if isAdmin();
+    }
+
+    match /eventRegistrations/{registrationId} {
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if validRegistrationCreate(registrationId);
+      allow update: if isAdmin() || validRegistrationCancellation();
+      allow delete: if isAdmin();
+    }
+  }
+}
