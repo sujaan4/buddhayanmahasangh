@@ -657,7 +657,7 @@ document.querySelectorAll('.nav-inner').forEach((nav) => {
 document.querySelectorAll('.site-header .live-button').forEach((link) => {
   const label = link.querySelector('[data-i18n="contact"]');
   if (!label) return;
-  link.href = 'registration.html';
+  link.href = 'registration.html#membership-form';
   link.removeAttribute('aria-current');
   label.dataset.i18n = 'registrationButton';
   label.textContent = 'Registration';
