@@ -22,33 +22,14 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
     </div>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><div class="nav-inner page-width">
-      <a href="index.html">Home</a><a href="registration.html#membership-form">Membership</a><a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="index.html">Home</a><a href="dashboard.html" aria-current="page">Dashboard</a>
     </div></nav>
   </header>
   <main id="main" class="community-main">
     <div class="page-width">
-      <div class="community-dashboard-top community-heading"><div><p class="eyebrow">Your community space</p><h1 id="welcome-heading">Member dashboard</h1><p>View your free membership and keep track of your event registrations.</p></div></div>
+      <div class="community-dashboard-top community-heading"><div><p class="eyebrow">Your community space</p><h1 id="welcome-heading">Member dashboard</h1><p>View your event registrations.</p></div><div class="community-actions"><button id="logout-button" class="community-button secondary" type="button">Sign out</button></div></div>
       <p id="dashboard-status" class="community-message" role="status" aria-live="polite"></p>
       <div id="verification-notice" class="community-panel" hidden><p>Your email address is not verified yet. Verify it to register for events.</p><button id="resend-verification" class="community-button" type="button">Send verification email</button></div>
-      <section class="community-section community-panel" aria-labelledby="membership-title">
-        <h2 id="membership-title">Membership</h2>
-        <div class="community-profile-id">Membership ID: <strong id="membership-id">—</strong> · Status: <strong id="membership-status">—</strong></div>
-        <form id="profile-form" class="community-form community-profile-form">
-          <div class="community-form-grid">
-            <label>Full name<input name="fullName" type="text" maxlength="100" required></label>
-            <label>Email address<input name="email" type="email" readonly></label>
-            <label>Phone<input name="phone" type="tel" maxlength="20" required></label>
-            <label>Date of birth<input name="dateOfBirth" type="date"></label>
-            <label>Highest qualification<input name="qualification" type="text" maxlength="100"></label>
-            <label class="community-wide">Address<textarea name="address" rows="3" maxlength="500"></textarea></label>
-          </div>
-          <div class="community-actions"><button class="community-button" type="submit">Save profile</button><button id="logout-button" class="community-button secondary" type="button">Sign out</button></div>
-        </form>
-      </section>
-      <section class="community-section" aria-labelledby="upcoming-title">
-        <h2 id="upcoming-title">Upcoming events</h2>
-        <div id="dashboard-upcoming" class="community-grid"><p class="community-empty">Loading events…</p></div>
-      </section>
       <section class="community-section" aria-labelledby="registrations-title">
         <h2 id="registrations-title">My event registrations</h2>
         <div id="my-registrations" class="community-table-wrap"><p class="community-empty">Loading registrations…</p></div>
