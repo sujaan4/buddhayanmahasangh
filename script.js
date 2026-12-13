@@ -459,6 +459,9 @@ Object.assign(translations.hi, {
   newsPageTitle: 'कार्यक्रम | बुद्धायन महासंघ',
   registrationPageTitle: 'पंजीकरण | बुद्धायन महासंघ',
   registrationButton: 'साइन अप',
+  loginButton: 'लॉग इन',
+  dashboardButton: 'मेरा डैशबोर्ड',
+  signOutButton: 'साइन आउट',
   registrationSubmitting: 'पंजीकरण भेजा जा रहा है...',
   registrationSuccess: 'पंजीकरण सफल रहा। महाकस्सप महाविहार समुदाय में आपका स्वागत है।',
   registrationFailed: 'पंजीकरण पूरा नहीं हो सका। कृपया फिर से प्रयास करें।',
@@ -533,6 +536,9 @@ Object.assign(translations.mr, {
   newsPageTitle: 'आयोजने | बुद्धायन महासंघ',
   registrationPageTitle: 'नोंदणी | बुद्धायन महासंघ',
   registrationButton: 'साइन अप',
+  loginButton: 'लॉग इन',
+  dashboardButton: 'माझे डॅशबोर्ड',
+  signOutButton: 'साइन आउट',
   registrationSubmitting: 'नोंदणी पाठवली जात आहे...',
   registrationSuccess: 'नोंदणी यशस्वी झाली. महाकस्सप महाविहार समुदायात आपले स्वागत आहे.',
   registrationFailed: 'नोंदणी पूर्ण होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.',
@@ -657,14 +663,89 @@ document.querySelectorAll('.site-header .brand-row > .live-button').forEach((lin
   const login = document.createElement('a');
   login.className = 'auth-login-button';
   login.href = 'login.html';
+  login.dataset.i18n = 'loginButton';
   login.textContent = 'Login';
   if (document.body.dataset.page === 'member-login') {
     login.setAttribute('aria-current', 'page');
   }
 
+  const dashboard = document.createElement('a');
+  dashboard.className = 'auth-login-button';
+  dashboard.href = 'dashboard.html';
+  dashboard.dataset.i18n = 'dashboardButton';
+  dashboard.textContent = 'Dashboard';
+  dashboard.hidden = true;
+
+  const signOutButton = document.createElement('button');
+  signOutButton.className = 'live-button auth-signout-button';
+  signOutButton.type = 'button';
+  signOutButton.dataset.i18n = 'signOutButton';
+  signOutButton.textContent = 'Sign out';
+  signOutButton.hidden = true;
+
+  const authStatus = document.createElement('span');
+  authStatus.className = 'auth-status';
+  authStatus.setAttribute('role', 'status');
+  authStatus.setAttribute('aria-live', 'polite');
+  authStatus.hidden = true;
+
   link.replaceWith(actions);
-  actions.append(login, link);
+  actions.append(login, link, dashboard, signOutButton, authStatus);
+  englishText.set(login, 'Login');
+  englishText.set(dashboard, 'Dashboard');
+  englishText.set(signOutButton, 'Sign out');
 });
+
+const authActionGroups = document.querySelectorAll('.auth-actions');
+if (authActionGroups.length) {
+  import('./firebase.js').then(({ auth, authErrorMessage, firebaseSetupMessage, onAuthStateChanged, signOut }) => {
+    authActionGroups.forEach((actions) => {
+      const login = actions.querySelector('.auth-login-button');
+      const signUp = actions.querySelector('.live-button:not(.auth-signout-button)');
+      const dashboard = actions.querySelector('[data-i18n="dashboardButton"]');
+      const signOutButton = actions.querySelector('.auth-signout-button');
+      const authStatus = actions.querySelector('.auth-status');
+
+      if (!auth) {
+        authStatus.hidden = false;
+        authStatus.textContent = firebaseSetupMessage();
+        return;
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        const signedIn = Boolean(user);
+        login.hidden = signedIn;
+        signUp.hidden = signedIn;
+        dashboard.hidden = !signedIn;
+        signOutButton.hidden = !signedIn;
+        authStatus.hidden = true;
+        authStatus.textContent = '';
+      }, (error) => {
+        authStatus.hidden = false;
+        authStatus.textContent = authErrorMessage(error);
+      });
+
+      signOutButton.addEventListener('click', async () => {
+        signOutButton.disabled = true;
+        try {
+          await signOut(auth);
+        } catch (error) {
+          authStatus.hidden = false;
+          authStatus.textContent = authErrorMessage(error);
+        } finally {
+          signOutButton.disabled = false;
+        }
+      });
+    });
+  }).catch((error) => {
+    authActionGroups.forEach((actions) => {
+      const authStatus = actions.querySelector('.auth-status');
+      authStatus.hidden = false;
+      authStatus.textContent = 'Sign-in controls could not be loaded. Refresh this page and try again.';
+    });
+    console.error('Unable to initialize the authentication controls.', error);
+  });
+}
 
 function setLanguage(language, save = true) {
   if (language !== 'en' && !translations[language]) return;
