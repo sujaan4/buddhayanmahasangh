@@ -1,4 +1,7 @@
 .community-main { min-height: 60vh; padding: 48px 0 70px; background: var(--cream); }
+body[data-page="member-login"] { display: flex; min-height: 100vh; flex-direction: column; }
+body[data-page="member-login"] .community-main { flex: 1; min-height: 0; padding-bottom: 62px; }
+body[data-page="member-login"] .site-footer .footer-brand { position: static; width: max-content; transform: none; }
 .community-heading { margin-bottom: 27px; }
 .community-heading .eyebrow { color: var(--saffron); }
 .community-heading h1 { margin: 5px 0 8px; color: var(--maroon-deep); font-family: var(--serif); font-size: clamp(38px, 6vw, 58px); font-weight: 600; line-height: 1; }
@@ -69,6 +72,7 @@
 }
 @media (max-width: 560px) {
   .community-main { padding: 32px 0 48px; }
+  body[data-page="member-login"] .community-main { padding-bottom: 40px; }
   .community-form-grid, .community-grid { grid-template-columns: 1fr; }
   .community-wide { grid-column: 1; }
   .community-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
