@@ -15,12 +15,15 @@ import {
   serverTimestamp,
   setMessage,
   signOut,
+  updateDoc,
   where
 } from "../firebase.js";
 
 const status = document.querySelector("#dashboard-status");
+const profileForm = document.querySelector("#profile-form");
 const registrationsNode = document.querySelector("#my-registrations");
 let currentUser = null;
+let profile = null;
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -45,9 +48,20 @@ async function loadDashboard(user) {
       return;
     }
 
-    const profile = profileSnapshot.data();
+    profile = profileSnapshot.data();
     document.querySelector("#welcome-heading").textContent = `Welcome, ${profile.fullName}`;
     document.querySelector("#verification-notice").hidden = user.emailVerified;
+
+    for (const [field, value] of Object.entries({
+      fullName: profile.fullName,
+      email: profile.email,
+      phone: profile.phone,
+      dateOfBirth: profile.dateOfBirth,
+      qualification: profile.qualification,
+      address: profile.address
+    })) {
+      profileForm.elements[field].value = value || "";
+    }
 
     const registrations = registrationSnapshot.docs
       .map((item) => ({ id: item.id, ...item.data() }))
@@ -69,6 +83,30 @@ async function loadDashboard(user) {
     setMessage(status, authErrorMessage(error), "error");
   }
 }
+
+profileForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser || !profile) return;
+  const button = profileForm.querySelector('button[type="submit"]');
+  const values = new FormData(profileForm);
+  button.disabled = true;
+  try {
+    await updateDoc(doc(db, "users", currentUser.uid), {
+      fullName: String(values.get("fullName")).trim(),
+      phone: String(values.get("phone")).trim(),
+      dateOfBirth: String(values.get("dateOfBirth") || ""),
+      qualification: String(values.get("qualification") || "").trim(),
+      address: String(values.get("address") || "").trim(),
+      updatedAt: serverTimestamp()
+    });
+    setMessage(status, "Your profile has been updated.", "success");
+    await loadDashboard(currentUser);
+  } catch (error) {
+    setMessage(status, authErrorMessage(error), "error");
+  } finally {
+    button.disabled = false;
+  }
+});
 
 async function cancelRegistration(registrationId, button) {
   if (!currentUser) return;
