@@ -78,7 +78,6 @@ async function loadDashboard(user) {
       ? upcoming.slice(0, 6).map((item) => `<article class="event-card"><div class="event-card-content">
           <h2>${escapeHtml(item.eventName)}</h2><p>${escapeHtml(item.description)}</p>
           <div class="event-meta"><span>${escapeHtml(formatDate(item.eventDateTime, { dateStyle: "long", timeStyle: "short" }))}</span><span>${escapeHtml(item.location)}</span></div>
-          <a class="community-button" href="events.html">View event</a>
         </div></article>`).join("")
       : '<p class="community-empty">There are no upcoming published events right now.</p>';
 
@@ -86,7 +85,7 @@ async function loadDashboard(user) {
       .map((item) => ({ id: item.id, ...item.data() }))
       .sort((a, b) => (b.registeredAt?.toMillis?.() || 0) - (a.registeredAt?.toMillis?.() || 0));
     if (!registrations.length) {
-      registrationsNode.innerHTML = '<p class="community-empty">You have not registered for an event yet. <a class="community-link" href="events.html">Browse upcoming events</a>.</p>';
+      registrationsNode.innerHTML = '<p class="community-empty">You have not registered for an event yet.</p>';
       return;
     }
     registrationsNode.innerHTML = `<table class="community-table"><thead><tr><th>Event</th><th>Date</th><th>Registered</th><th>Status</th><th>Action</th></tr></thead><tbody>${registrations.map((item) => {

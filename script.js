@@ -9,7 +9,7 @@ const translations = {
     navHome: 'मुखपृष्ठ',
     navAbout: 'विहार के बारे में',
     navSchedule: 'कार्यक्रम',
-    navNews: 'समाचार',
+    navNews: 'कार्यक्रम',
     navPictures: 'तस्वीरें',
     navVideos: 'वीडियो',
     navMore: 'अन्य',
@@ -128,7 +128,7 @@ const translations = {
     navHome: 'मुख्यपृष्ठ',
     navAbout: 'विहाराविषयी',
     navSchedule: 'कार्यक्रम',
-    navNews: 'बातम्या',
+    navNews: 'आयोजने',
     navPictures: 'छायाचित्रे',
     navVideos: 'व्हिडिओ',
     navMore: 'अधिक',
@@ -367,7 +367,6 @@ Object.assign(translations.mr, {
 });
 
 Object.assign(translations.hi, {
-  navCourses: 'पाठ्यक्रम', courseMetaDescription: 'बच्चों, युवाओं और वयस्कों के लिए बौद्ध अध्ययन के मूलभूत से उन्नत पाठ्यक्रम।',
   coursesKicker: 'सभी पीढ़ियों के लिए धम्म अध्ययन', coursesTitle: 'सीखने की हर उम्र, प्रज्ञा की हर राह',
   coursesIntro: 'बच्चों, युवाओं और वयस्कों के लिए बुनियादी परिचय से लेकर गहन बौद्ध अध्ययन तक। हर सीखने की राह प्रज्ञा, करुणा, मैत्री, नैतिक आचरण, अहिंसा और समानता पर आधारित है।',
   ageFilterLabel: 'आयु वर्ग', levelFilterLabel: 'अध्ययन स्तर', allAgeGroups: 'सभी आयु वर्ग', childrenAge: 'बच्चे · 6–12 वर्ष', teenAge: 'किशोर · 13–18 वर्ष', adultAge: 'वयस्क · 19–59 वर्ष', olderAge: 'वरिष्ठ · 60 वर्ष से अधिक',
@@ -397,7 +396,6 @@ Object.assign(translations.hi, {
 });
 
 Object.assign(translations.mr, {
-  navCourses: 'अभ्यासक्रम', courseMetaDescription: 'मुले, युवक आणि प्रौढांसाठी बौद्ध अध्ययनाचे मूलभूत ते प्रगत अभ्यासक्रम.',
   coursesKicker: 'सर्व पिढ्यांसाठी धम्म अध्ययन', coursesTitle: 'प्रत्येक वयासाठी अध्ययन, प्रज्ञेची प्रत्येक वाट',
   coursesIntro: 'मुले, युवक आणि प्रौढांसाठी प्राथमिक ओळखीपासून सखोल बौद्ध अध्ययनापर्यंत. प्रत्येक अध्ययनवाट प्रज्ञा, करुणा, मैत्री, नैतिक आचरण, अहिंसा आणि समतेवर आधारलेली आहे.',
   ageFilterLabel: 'वयोगट', levelFilterLabel: 'अध्ययन स्तर', allAgeGroups: 'सर्व वयोगट', childrenAge: 'मुले · 6–12 वर्षे', teenAge: 'किशोर · 13–18 वर्षे', adultAge: 'प्रौढ · 19–59 वर्षे', olderAge: 'ज्येष्ठ · 60 वर्षांवरील',
@@ -458,9 +456,9 @@ Object.assign(translations.mr, {
 });
 
 Object.assign(translations.hi, {
-  newsPageTitle: 'समाचार | बुद्धायन महासंघ',
+  newsPageTitle: 'कार्यक्रम | बुद्धायन महासंघ',
   registrationPageTitle: 'पंजीकरण | बुद्धायन महासंघ',
-  registrationButton: 'पंजीकरण',
+  registrationButton: 'साइन अप',
   registrationSubmitting: 'पंजीकरण भेजा जा रहा है...',
   registrationSuccess: 'पंजीकरण सफल रहा। महाकस्सप महाविहार समुदाय में आपका स्वागत है।',
   registrationFailed: 'पंजीकरण पूरा नहीं हो सका। कृपया फिर से प्रयास करें।',
@@ -532,9 +530,9 @@ Object.assign(translations.hi, {
 });
 
 Object.assign(translations.mr, {
-  newsPageTitle: 'बातम्या | बुद्धायन महासंघ',
+  newsPageTitle: 'आयोजने | बुद्धायन महासंघ',
   registrationPageTitle: 'नोंदणी | बुद्धायन महासंघ',
-  registrationButton: 'नोंदणी',
+  registrationButton: 'साइन अप',
   registrationSubmitting: 'नोंदणी पाठवली जात आहे...',
   registrationSuccess: 'नोंदणी यशस्वी झाली. महाकस्सप महाविहार समुदायात आपले स्वागत आहे.',
   registrationFailed: 'नोंदणी पूर्ण होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.',
@@ -641,26 +639,31 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
 let currentLanguage = 'en';
 
-document.querySelectorAll('.nav-inner').forEach((nav) => {
-  [
-    ['events.html', 'Events'],
-    ['login.html', 'Member login']
-  ].forEach(([href, label]) => {
-    if (nav.querySelector(`a[href="${href}"]`)) return;
-    const link = document.createElement('a');
-    link.href = href;
-    link.textContent = label;
-    nav.append(link);
-  });
-});
+document.querySelectorAll('.site-header .brand-row > .live-button').forEach((link) => {
+  const label = link.querySelector('[data-i18n]') || document.createElement('span');
+  const isContactAction = label.dataset.i18n === 'contact';
 
-document.querySelectorAll('.site-header .live-button').forEach((link) => {
-  const label = link.querySelector('[data-i18n="contact"]');
-  if (!label) return;
-  link.href = 'registration.html#membership-form';
-  link.removeAttribute('aria-current');
+  if (isContactAction) link.removeAttribute('aria-current');
+  if (link.getAttribute('href') !== '#membership-form') {
+    link.href = 'registration.html#membership-form';
+  }
   label.dataset.i18n = 'registrationButton';
-  label.textContent = 'Registration';
+  label.textContent = 'Sign up';
+  link.replaceChildren(label);
+  englishText.set(label, 'Sign up');
+
+  const actions = document.createElement('div');
+  actions.className = 'auth-actions';
+  const login = document.createElement('a');
+  login.className = 'auth-login-button';
+  login.href = 'login.html';
+  login.textContent = 'Login';
+  if (document.body.dataset.page === 'member-login') {
+    login.setAttribute('aria-current', 'page');
+  }
+
+  link.replaceWith(actions);
+  actions.append(login, link);
 });
 
 function setLanguage(language, save = true) {
@@ -709,9 +712,7 @@ function setLanguage(language, save = true) {
     menuToggle.setAttribute('aria-label', copy.menuOpen || 'Open navigation');
   }
   const description = document.querySelector('meta[name="description"]');
-  description.content = document.body.dataset.page === 'courses'
-    ? copy.courseMetaDescription || 'Buddhist learning pathways for every generation.'
-    : copy.metaDescription || 'Discover the teachings, gatherings, and community life of Buddhayan Mahasangh Mahakassap Mahavihar.';
+  description.content = copy.metaDescription || 'Discover the teachings, gatherings, and community life of Buddhayan Mahasangh Mahakassap Mahavihar.';
 
   if (save) {
     try {

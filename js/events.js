@@ -62,7 +62,7 @@ async function loadEvents() {
 
 async function renderEvents() {
   if (!events.length) {
-    list.innerHTML = '<p class="community-empty">There are no upcoming published events right now.</p>';
+    list.innerHTML = '<p class="community-empty">No upcoming events are available right now. Please check back soon.</p>';
     return;
   }
   const cards = await Promise.all(events.map(async (item) => {

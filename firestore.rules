@@ -21,6 +21,20 @@ service cloud.firestore {
       return /databases/$(database)/documents/eventRegistrations/$(eventId + '_' + userId);
     }
 
+    function hasOwnRegistrationId(registrationId, userId) {
+      return registrationId.matches('^.+_' + userId + '$');
+    }
+
+    function validOptionalDate(value) {
+      return value is string
+        && value.size() <= 10
+        && (value == '' || value.matches('^\\d{4}-\\d{2}-\\d{2}$'));
+    }
+
+    function validEventTime(value) {
+      return value is string && value.matches('^([01]\\d|2[0-3]):[0-5]\\d$');
+    }
+
     function validNewUser(userId) {
       let data = request.resource.data;
       return data.keys().hasAll([
@@ -32,12 +46,14 @@ service cloud.firestore {
           'consent', 'membershipId', 'membershipStatus', 'role', 'createdAt', 'updatedAt'
         ])
         && data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 100
-        && data.email is string && data.email == request.auth.token.email
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 254
+        && data.email == request.auth.token.email
         && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20
-        && data.dateOfBirth is string && data.dateOfBirth.size() <= 10
+        && validOptionalDate(data.dateOfBirth)
         && data.qualification is string && data.qualification.size() <= 100
         && data.address is string && data.address.size() <= 500
         && data.consent == true
+        && data.membershipId is string
         && data.membershipId == 'BM-' + userId
         && data.membershipStatus == 'active'
         && data.role == 'member'
@@ -61,7 +77,7 @@ service cloud.firestore {
         && data.description is string && data.description.size() <= 5000
         && data.imageUrl is string && data.imageUrl.size() <= 2048
         && data.eventDate is string && data.eventDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
-        && data.eventTime is string && data.eventTime.matches('^\\d{2}:\\d{2}$')
+        && validEventTime(data.eventTime)
         && data.eventDateTime is timestamp
         && data.location is string && data.location.size() > 0 && data.location.size() <= 300
         && (data.capacity == null || (data.capacity is int && data.capacity > 0))
@@ -69,7 +85,8 @@ service cloud.firestore {
         && (data.capacity == null || data.registrationCount <= data.capacity)
         && data.status in ['draft', 'published', 'cancelled', 'deleted']
         && data.createdAt is timestamp
-        && data.updatedAt == request.time;
+        && data.updatedAt == request.time
+        && (data.status != 'published' || data.eventDateTime > request.time);
     }
 
     function canIncreaseRegistrationCount(eventId) {
@@ -95,7 +112,10 @@ service cloud.firestore {
         && resource.data.registrationCount > 0
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['registrationCount'])
         && request.resource.data.registrationCount == resource.data.registrationCount - 1
+        && existingRegistration.eventId == eventId
+        && existingRegistration.userId == request.auth.uid
         && existingRegistration.registrationStatus == 'registered'
+        && registration.eventId == eventId
         && registration.registrationStatus == 'cancelled'
         && registration.userId == request.auth.uid;
     }
@@ -117,12 +137,20 @@ service cloud.firestore {
           'registeredAt', 'registrationStatus'
         ])
         && data.userId == request.auth.uid
-        && data.eventId is string
+        && data.eventId is string && data.eventId.size() > 0 && data.eventId.size() <= 256
         && registrationId == data.eventId + '_' + request.auth.uid
         && !exists(registrationPath(data.eventId, request.auth.uid))
         && user.membershipStatus == 'active'
+        && data.eventName is string && data.eventName.size() > 0 && data.eventName.size() <= 120
+        && data.eventDateTime is timestamp
+        && validEventTime(data.eventTime)
+        && data.location is string && data.location.size() > 0 && data.location.size() <= 300
+        && data.memberName is string && data.memberName.size() > 0 && data.memberName.size() <= 100
+        && data.memberEmail is string && data.memberEmail.size() > 0 && data.memberEmail.size() <= 254
         && data.memberName == user.fullName
         && data.memberEmail == user.email
+        && data.memberEmail == request.auth.token.email
+        && data.membershipId is string
         && data.membershipId == user.membershipId
         && data.eventName == event.eventName
         && data.eventDateTime == event.eventDateTime
@@ -137,18 +165,22 @@ service cloud.firestore {
         && getAfter(eventPath(data.eventId)).data.registrationCount == event.registrationCount + 1;
     }
 
-    function validRegistrationCancellation() {
+    function validRegistrationCancellation(registrationId) {
       let event = get(eventPath(resource.data.eventId)).data;
       return signedIn()
         && resource.data.userId == request.auth.uid
+        && registrationId == resource.data.eventId + '_' + request.auth.uid
         && resource.data.registrationStatus == 'registered'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'registrationStatus', 'cancelledAt'
         ])
         && request.resource.data.registrationStatus == 'cancelled'
+        && request.resource.data.cancelledAt is timestamp
         && request.resource.data.cancelledAt == request.time
         && event.status == 'published'
         && event.eventDateTime > request.time
+        && event.registrationCount is int
+        && event.registrationCount > 0
         && getAfter(eventPath(resource.data.eventId)).data.registrationCount == event.registrationCount - 1;
     }
 
@@ -171,8 +203,7 @@ service cloud.firestore {
           && request.resource.data.phone is string
           && request.resource.data.phone.size() >= 7
           && request.resource.data.phone.size() <= 20
-          && request.resource.data.dateOfBirth is string
-          && request.resource.data.dateOfBirth.size() <= 10
+          && validOptionalDate(request.resource.data.dateOfBirth)
           && request.resource.data.qualification is string
           && request.resource.data.qualification.size() <= 100
           && request.resource.data.address is string
@@ -194,10 +225,12 @@ service cloud.firestore {
     }
 
     match /eventRegistrations/{registrationId} {
-      allow get, list: if isAdmin()
+      allow get: if isAdmin()
+        || (signedIn() && hasOwnRegistrationId(registrationId, request.auth.uid));
+      allow list: if isAdmin()
         || (signedIn() && resource.data.userId == request.auth.uid);
       allow create: if validRegistrationCreate(registrationId);
-      allow update: if isAdmin() || validRegistrationCancellation();
+      allow update: if isAdmin() || validRegistrationCancellation(registrationId);
       allow delete: if isAdmin();
     }
   }

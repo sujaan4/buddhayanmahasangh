@@ -33,16 +33,15 @@
         <img class="brand-logo" src="logo%20mahakassap_mahavihar.png" alt="">
         <span class="brand-copy"><span class="brand-name">Buddhayan Mahasangh</span><span class="brand-place">Mahakassap Mahavihar</span></span>
       </a>
-      <a class="live-button" href="#membership-form" aria-current="page"><span class="live-dot" aria-hidden="true"></span><span data-i18n="registrationButton">Registration</span><span aria-hidden="true">↗</span></a>
+      <a class="live-button" href="#membership-form" aria-current="page"><span data-i18n="registrationButton">Sign up</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
     </div>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
       <div class="nav-inner page-width">
         <a href="index.html#home" data-i18n="navHome">Home</a>
-        <a href="news.html" data-i18n="navNews">News</a>
+        <a href="news.html" data-i18n="navNews">Events</a>
         <a href="about-vihar.html" data-i18n="navAbout">About Vihar</a>
         <a href="teachings.html" data-i18n="navTeachings">Teachings</a>
-        <a href="courses.html" data-i18n="navCourses">Courses</a>
         <a href="programs.html" data-i18n="navPrograms">Programs</a>
         <a href="pictures.html" data-i18n="navPictures">In Pictures</a>
         <a href="contact.html" data-i18n="navContact">Contact</a>
@@ -75,7 +74,7 @@
         <form id="membership-form" class="membership-registration-form" data-firebase-signup>
           <div class="member-form-grid">
             <label><span data-i18n="fullNameLabel">Full name</span> <span aria-hidden="true">*</span><input name="full_name" type="text" autocomplete="name" placeholder="Enter your full name" data-i18n-placeholder="fullNamePlaceholder" required maxlength="100"></label>
-            <label><span data-i18n="phoneLabel">Contact number</span> <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required maxlength="20"></label>
+            <label><span data-i18n="phoneLabel">Contact number</span> <span aria-hidden="true">*</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required minlength="7" maxlength="20"></label>
             <label><span data-i18n="emailLabel">Email address</span> <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="emailPlaceholder" required maxlength="254"></label>
             <label><span>Password</span> <span aria-hidden="true">*</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
             <label><span>Confirm password</span> <span aria-hidden="true">*</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
@@ -103,7 +102,8 @@
           </label>
           <button class="member-submit" type="submit"><span data-i18n="completeRegistration">Complete registration</span> <span aria-hidden="true">→</span></button>
           <p id="membership-status" class="member-status" role="status" aria-live="polite"></p>
-          <p class="member-privacy">Already a member? <a href="login.html">Sign in</a> · <a href="events.html">Browse events</a></p>
+          <button id="resend-verification" class="member-submit" type="button" hidden>Resend verification email</button>
+          <p class="member-privacy">Already a member? <a href="login.html">Sign in</a></p>
           <p class="member-privacy" data-i18n="registrationPrivacy">Your information is kept private and used only for registration and program updates.</p>
         </form>
       </div>

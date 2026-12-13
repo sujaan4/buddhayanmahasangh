@@ -30,17 +30,55 @@ credentials. Never put a Firebase service-account JSON file or private key in
 the website. Firestore and Storage security rules—not secrecy of the Web
 configuration—protect user data.
 
-Deploy the included rules with the Firebase CLI from the repository root:
+### Review and test the rules before deployment
+
+The rules are in `firestore.rules` and are selected by `firebase.json`. They
+use the collections and fields written by the website: `users/{uid}`,
+`events/{eventId}`, and `eventRegistrations/{eventId}_{uid}`. Do not deploy
+them until they have been reviewed and approved.
+
+Use the Firebase Console **Rules Playground** to check individual cases:
+
+- Unauthenticated users can list only published events and cannot read users
+  or registrations.
+- A signed-in member can read their own `users/{uid}` document, but not a
+  different UID's document.
+- A member can update profile fields, but changing `membershipId`,
+  `membershipStatus`, `role`, or `email` is denied.
+- A token with the trusted `admin: true` custom claim can list users and
+  manage events; a regular member cannot.
+- Registration creation requires a verified email, an active profile, a
+  published future event, and a document ID of `{eventId}_{uid}`.
+- A member can get only registration documents whose deterministic ID ends
+  with their UID; listing registrations still requires a `userId == uid`
+  query. This also lets the app check whether a registration document exists.
+
+The Playground is useful for single-operation checks. Use the Firestore
+Emulator with `@firebase/rules-unit-testing` for atomic registration and
+cancellation tests, because both operations must update the registration and
+event count in one transaction. To start only the emulator against a demo
+project (not the production project), run from the repository root:
 
 ```text
-firebase deploy --only firestore:rules,storage
+firebase emulators:start --only firestore --project demo-buddhayan-community
 ```
+
+After review and approval, deploy only the Firestore rules from the repository
+root with:
+
+```text
+firebase deploy --only firestore:rules
+```
+
+No rules deployment is performed as part of this setup.
 
 The existing registration form now creates Firebase email/password accounts,
 sends email verification, and creates a free active membership profile in
-`users/{uid}`. The new `login.html`, `events.html`, `dashboard.html`, and
-`admin.html` routes provide sign-in/reset, event registration, member profile
-and registration history, and trusted admin tools. Events are stored in
+`users/{uid}`. The `login.html`, `dashboard.html`, and `admin.html` routes
+provide sign-in/reset, member profile and registration history, and trusted
+admin tools. The public `events.html` route redirects to `news.html`, which is
+labelled Events; Firebase event registration and admin code remain in the
+project. Events are stored in
 `events/{eventId}` and one registration per user and event in
 `eventRegistrations/{eventId}_{uid}`. Membership IDs use `BM-{Firebase UID}`.
 Passwords are never stored in Firestore.
