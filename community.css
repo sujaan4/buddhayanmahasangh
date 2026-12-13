@@ -71,7 +71,6 @@ body[data-page="member-login"] .site-footer .footer-brand { position: static; wi
   .community-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  body[data-page="dashboard"] .brand-row > .community-actions,
   body[data-page="admin"] .brand-row > .community-actions {
     position: absolute;
     bottom: 7px;
