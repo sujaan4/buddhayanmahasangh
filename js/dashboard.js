@@ -8,7 +8,6 @@ import {
   formatDate,
   getDoc,
   getDocs,
-  getIdTokenResult,
   onAuthStateChanged,
   query,
   runTransaction,
@@ -40,11 +39,10 @@ async function loadDashboard(user) {
     return;
   }
   try {
-    const [profileSnapshot, eventSnapshot, registrationSnapshot, token] = await Promise.all([
+    const [profileSnapshot, eventSnapshot, registrationSnapshot] = await Promise.all([
       getDoc(doc(db, "users", user.uid)),
       getDocs(query(collection(db, "events"), where("status", "==", "published"))),
-      getDocs(query(collection(db, "eventRegistrations"), where("userId", "==", user.uid))),
-      getIdTokenResult(user)
+      getDocs(query(collection(db, "eventRegistrations"), where("userId", "==", user.uid)))
     ]);
     if (!profileSnapshot.exists()) {
       await signOut(auth);
@@ -57,7 +55,6 @@ async function loadDashboard(user) {
     document.querySelector("#membership-id").textContent = profile.membershipId;
     document.querySelector("#membership-status").textContent = profile.membershipStatus;
     document.querySelector("#verification-notice").hidden = user.emailVerified;
-    document.querySelector("#admin-link").hidden = token.claims.admin !== true;
 
     for (const [field, value] of Object.entries({
       fullName: profile.fullName,

@@ -1,5 +1,6 @@
 import { getApp, getApps, initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
+  browserLocalPersistence,
   createUserWithEmailAndPassword,
   deleteUser,
   getAuth,
@@ -8,6 +9,7 @@ import {
   reload,
   sendEmailVerification,
   sendPasswordResetEmail,
+  setPersistence,
   signInWithEmailAndPassword,
   signOut,
   updateProfile
@@ -55,6 +57,7 @@ export const storage = app ? getStorage(app) : null;
 
 export {
   addDoc,
+  browserLocalPersistence,
   collection,
   createUserWithEmailAndPassword,
   deleteUser,
@@ -73,6 +76,7 @@ export {
   runTransaction,
   sendEmailVerification,
   sendPasswordResetEmail,
+  setPersistence,
   serverTimestamp,
   setDoc,
   signInWithEmailAndPassword,
